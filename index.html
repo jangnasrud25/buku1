@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Book Plagiarisme | Memahami, Mencegah, Menjaga Kejujuran</title>
+  <meta name="description" content="E-book ringkas tentang plagiarisme, etika akademik, pencegahan, dan kejujuran ilmiah.">
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#14243a; --navy2:#203651; --gold:#bd9650; --gold2:#e1c58b;
+      --ink:#263445; --muted:#697586; --paper:#fffdf8; --canvas:#e9edf2;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:"DM Sans",system-ui,sans-serif;
+      background: radial-gradient(circle at 15% 10%, #fff 0, #f1f3f6 34%, #e5e9ef 100%);
+    }
+    .topbar {
+      background:rgba(20,36,58,.96); color:#fff; border-bottom:1px solid rgba(189,150,80,.45);
+      box-shadow:0 8px 24px rgba(20,36,58,.12);
+    }
+    .brand-mark { color:var(--gold2); letter-spacing:.18em; font-size:.68rem; font-weight:700; }
+    .brand-title { font-family:"Playfair Display",serif; font-size:1.08rem; }
+    .hero-kicker { color:#9b773b; letter-spacing:.2em; font-size:.7rem; font-weight:700; }
+    .hero-title { font-family:"Playfair Display",serif; color:var(--navy); }
+    .reader-shell { max-width:1120px; margin:0 auto; }
+    .reader-toolbar {
+      background:rgba(255,255,255,.78); border:1px solid #dce2e9; border-radius:16px;
+      box-shadow:0 8px 28px rgba(25,42,62,.06);
+    }
+    #book-stage {
+      width:100%; min-height:560px; display:flex; align-items:center; justify-content:center;
+      padding:18px 8px 26px;
+    }
+    #flipbook {
+      margin:auto;
+      filter:drop-shadow(0 22px 28px rgba(20,36,58,.20));
+    }
+    .page {
+      width:420px; height:560px; background:var(--paper); overflow:hidden;
+      padding:43px 42px 38px; position:relative; border:1px solid #e7e0d2;
+    }
+    .page:after {
+      content:""; position:absolute; top:0; bottom:0; right:0; width:13px;
+      background:linear-gradient(90deg,transparent,rgba(31,43,58,.045));
+      pointer-events:none;
+    }
+    .page-inner { height:100%; display:flex; flex-direction:column; }
+    .eyebrow { color:var(--gold); font-size:9px; font-weight:700; letter-spacing:.19em; text-transform:uppercase; margin-bottom:12px; }
+    .page h2 { color:var(--navy); font-family:"Playfair Display",serif; font-size:25px; line-height:1.16; margin:0 0 10px; }
+    .page h3 { color:#a77c35; font-size:12px; font-weight:700; margin:14px 0 6px; }
+    .lead { color:var(--muted); font-family:"Playfair Display",serif; font-style:italic; font-size:12px; line-height:1.5; margin-bottom:14px; }
+    .page p, .page li { font-size:10.3px; line-height:1.58; color:#354253; }
+    .page p { margin-bottom:9px; text-align:justify; }
+    .page ul { padding-left:17px; margin:2px 0 8px; }
+    .page li { margin-bottom:5px; }
+    .page-number {
+      position:absolute; bottom:17px; left:0; right:0; text-align:center;
+      color:#a3a8ae; font-size:8px; letter-spacing:.12em;
+    }
+    .cover {
+      color:#fff; background:linear-gradient(145deg,#101e31 0%,#1b304b 62%,#263c56 100%);
+      padding:0; border:1px solid #b18a4c;
+    }
+    .cover:before {
+      content:""; position:absolute; inset:17px; border:1px solid rgba(225,197,139,.62); pointer-events:none;
+    }
+    .cover:after {
+      content:""; position:absolute; width:260px; height:260px; border:1px solid rgba(225,197,139,.22);
+      border-radius:50%; top:145px; left:80px; box-shadow:0 0 0 18px rgba(225,197,139,.035),0 0 0 38px rgba(225,197,139,.025);
+    }
+    .cover .page-inner { position:relative; z-index:1; align-items:center; text-align:center; justify-content:center; padding:28px; }
+    .cover .eyebrow { color:var(--gold2); margin-bottom:28px; }
+    .cover h1 { font-family:"Playfair Display",serif; font-weight:800; color:#fff; font-size:38px; letter-spacing:.04em; line-height:1.05; margin:0 0 15px; }
+    .cover .cover-sub { color:#e8dfcf; font-family:"Playfair Display",serif; font-size:14px; line-height:1.55; max-width:270px; }
+    .cover .gold-rule { width:82px; height:2px; background:var(--gold2); margin:22px auto; }
+    .cover .author { color:#fff; font-size:11px; margin-top:35px; }
+    .cover .year { color:var(--gold2); font-size:10px; letter-spacing:.2em; margin-top:16px; }
+    .quote-box { background:#f4f0e7; border-left:3px solid var(--gold); padding:12px 14px; margin-top:12px; }
+    .quote-box p { font-family:"Playfair Display",serif; font-size:12px; font-style:italic; color:var(--navy); margin:0; text-align:center; }
+    .ref-list p { padding-left:16px; text-indent:-16px; margin-bottom:11px; font-size:9.4px; }
+    .end-mark { text-align:center; color:var(--gold); letter-spacing:.22em; font-size:9px; font-weight:700; margin-top:auto; padding-top:15px; }
+    .btn-gold { background:var(--gold); color:#17283d; border:0; font-weight:700; }
+    .btn-gold:hover { background:#caa96e; color:#14243a; }
+    .btn-outline-navy { border:1px solid #b9c3ce; color:var(--navy); }
+    .btn-outline-navy:hover { background:#edf1f5; color:var(--navy); }
+    .progress { height:4px; background:#dfe4ea; }
+    .progress-bar { background:var(--gold); }
+    .reader-note { color:#758092; font-size:.78rem; }
+    @media (max-width: 767.98px) {
+      #book-stage { min-height:470px; padding:8px 0 18px; }
+      .page { width:320px; height:455px; padding:31px 28px 30px; }
+      .page h2 { font-size:21px; }
+      .page p, .page li { font-size:9.1px; line-height:1.48; }
+      .lead { font-size:10.5px; margin-bottom:10px; }
+      .page h3 { margin-top:10px; }
+      .cover h1 { font-size:32px; }
+      .cover:after { width:205px; height:205px; left:57px; top:120px; }
+    }
+    @media (max-width: 380px) {
+      .page { width:290px; height:430px; padding:27px 23px 27px; }
+      .page p, .page li { font-size:8.5px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar py-3">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div>
+        <div class="brand-mark">E-BOOK • ETIKA AKADEMIK</div>
+        <div class="brand-title">Ruang Literasi</div>
+      </div>
+      <span class="badge rounded-pill text-bg-light px-3 py-2">Edisi 2026</span>
+    </div>
+  </nav>
+
+  <header class="container text-center py-4 py-md-5">
+    <div class="hero-kicker mb-2">MEMBACA • MEMAHAMI • MENGHARGAI</div>
+    <h1 class="hero-title display-5 fw-bold mb-2">Plagiarisme</h1>
+    <p class="text-secondary mb-0">Buku digital interaktif tentang kejujuran dan tanggung jawab dalam karya ilmiah.</p>
+  </header>
+
+  <main class="container pb-5">
+    <section class="reader-shell">
+      <div class="reader-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 mb-3">
+        <div class="small fw-semibold text-secondary"><span class="text-dark">BACA E-BOOK</span> <span class="mx-2">·</span><span id="page-status">Sampul</span></div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-navy px-3" id="prevBtn" type="button" aria-label="Halaman sebelumnya">‹ Sebelumnya</button>
+          <button class="btn btn-sm btn-gold px-3" id="nextBtn" type="button" aria-label="Halaman berikutnya">Berikutnya ›</button>
+        </div>
+      </div>
+
+      <div id="book-stage">
+        <div id="flipbook">
+          <!-- Sampul -->
+          <div class="page cover">
+            <div class="page-inner">
+              <div class="eyebrow">Etika Akademik • Literasi Ilmiah</div>
+              <h1>PLAGIARISME</h1>
+              <div class="cover-sub">Memahami, Mencegah, dan Menjaga Kejujuran dalam Karya Ilmiah</div>
+              <div class="gold-rule"></div>
+              <div class="eyebrow">Buku Pengantar</div>
+              <div class="author">Disusun oleh<br><strong>Jajang Nasrudin</strong></div>
+              <div class="year">2026</div>
+            </div>
+          </div>
+
+          <!-- Halaman 2 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">01 • Pengantar</div>
+              <h2>Kata Pengantar</h2>
+              <div class="lead">Membangun kebiasaan berkarya dengan jujur dan bertanggung jawab.</div>
+              <p>Puji syukur ke hadirat Tuhan Yang Maha Esa karena naskah ringkas berjudul “Plagiarisme: Memahami, Mencegah, dan Menjaga Kejujuran dalam Karya Ilmiah” ini dapat disusun. Buku ini hadir sebagai bahan pengantar untuk mengenali plagiarisme, memahami dampaknya, serta membangun kebiasaan menulis yang menghargai karya dan pemikiran orang lain.</p>
+              <p>Di lingkungan pendidikan, kegiatan membaca, meneliti, dan menulis selalu melibatkan gagasan dari berbagai sumber. Menggunakan sumber lain merupakan bagian wajar dari proses belajar. Namun, penggunaan tersebut harus dilakukan secara terbuka melalui kutipan, parafrasa, dan pencantuman referensi yang tepat. Tanpa pengakuan yang semestinya, karya orang lain dapat seolah-olah menjadi hasil pemikiran sendiri.</p>
+              <p>Buku ini membahas pengertian dan bentuk plagiarisme, penyebab serta dampaknya, cara mencegahnya, dan tantangan baru pada era digital. Pembahasan disajikan secara ringkas agar mudah dipahami oleh pelajar, mahasiswa, dan pembaca umum.</p>
+              <p>Penulis menyadari bahwa buku singkat ini belum membahas seluruh persoalan plagiarisme secara mendalam. Karena itu, pembaca tetap dianjurkan memeriksa pedoman akademik lembaga masing-masing dan merujuk sumber ilmiah yang lebih lengkap. Semoga buku ini bermanfaat dan mendorong lahirnya karya yang orisinal, bertanggung jawab, serta menghargai kontribusi intelektual.</p>
+              <div class="text-end fw-bold mt-auto" style="font-size:10px;color:#14243a">Penulis</div>
+            </div><div class="page-number">02</div>
+          </div>
+
+          <!-- Halaman 3 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">02 • Konsep Dasar</div>
+              <h2>Mengenal Plagiarisme</h2>
+              <div class="lead">Apa yang dimaksud dengan mengambil atau menggunakan karya orang lain tanpa pengakuan?</div>
+              <p>Plagiarisme adalah tindakan menggunakan kata-kata, gagasan, data, karya, atau hasil ciptaan orang lain tanpa memberikan pengakuan yang layak kepada sumber aslinya. Plagiarisme juga dapat terjadi ketika seseorang menyajikan kembali materi yang pernah dibuatnya sendiri seolah-olah merupakan karya baru, tanpa menjelaskan penggunaan sebelumnya atau tanpa mengikuti aturan yang berlaku.</p>
+              <p>Inti persoalannya bukan semata-mata kesamaan kata, melainkan ketidakjujuran dalam menyatakan asal-usul suatu gagasan atau karya. Dalam kegiatan ilmiah, penulis boleh mengutip pendapat, teori, maupun temuan peneliti lain. Syaratnya, sumber harus dikenali dengan jelas dan penggunaannya mengikuti kaidah penulisan.</p>
+              <h3>Bentuk-bentuk plagiarisme</h3>
+              <ul>
+                <li><strong>Plagiarisme langsung:</strong> menyalin kalimat atau bagian karya secara persis tanpa tanda kutip dan sumber.</li>
+                <li><strong>Plagiarisme mosaik:</strong> menggabungkan potongan dari berbagai sumber dengan sedikit perubahan, tetapi tidak memberikan atribusi yang memadai.</li>
+                <li><strong>Plagiarisme parafrasa:</strong> mengganti beberapa kata atau susunan kalimat dari sumber, namun tetap mengambil gagasan tanpa mencantumkan rujukan.</li>
+                <li><strong>Plagiarisme gagasan atau data:</strong> memakai ide, hasil penelitian, gambar, tabel, atau data pihak lain tanpa pengakuan.</li>
+                <li><strong>Plagiarisme diri sendiri:</strong> menggunakan kembali karya yang pernah diterbitkan atau dinilai tanpa pengungkapan dan tanpa memenuhi ketentuan yang berlaku.</li>
+              </ul>
+              <p>Fakta umum yang telah dikenal luas biasanya tidak memerlukan sitasi khusus. Sebaliknya, gagasan khusus, data, teori, atau pernyataan dari sumber tertentu perlu dirujuk. Ketika ragu, mencantumkan sumber merupakan pilihan yang lebih aman dan bertanggung jawab.</p>
+            </div><div class="page-number">03</div>
+          </div>
+
+          <!-- Halaman 4 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">03 • Risiko dan Tanggung Jawab</div>
+              <h2>Penyebab dan Dampak Plagiarisme</h2>
+              <div class="lead">Plagiarisme dapat muncul karena kombinasi keterbatasan keterampilan, tekanan, dan lemahnya pemahaman etika.</div>
+              <h3>Mengapa plagiarisme terjadi?</h3>
+              <p>Beberapa faktor yang sering mendorong plagiarisme antara lain kurang memahami cara mengutip, kesulitan menyusun tulisan dengan bahasa sendiri, kebiasaan menunda pekerjaan, tekanan untuk memperoleh nilai atau publikasi, serta anggapan bahwa materi di internet bebas disalin. Ada pula yang sengaja mengambil karya orang lain karena ingin memperoleh hasil secara cepat.</p>
+              <h3>Dampak bagi individu dan lingkungan akademik</h3>
+              <ul>
+                <li><strong>Menurunkan kepercayaan:</strong> pembaca, dosen, peneliti, dan masyarakat dapat meragukan integritas penulis.</li>
+                <li><strong>Menghambat pembelajaran:</strong> penulis kehilangan kesempatan melatih kemampuan berpikir kritis, membaca, dan menyusun argumen.</li>
+                <li><strong>Merugikan pencipta asli:</strong> kontribusi dan hak moral pemilik karya tidak dihargai sebagaimana mestinya.</li>
+                <li><strong>Merusak mutu ilmu pengetahuan:</strong> karya yang tidak jujur dapat menyebarkan klaim tanpa proses verifikasi yang baik.</li>
+                <li><strong>Konsekuensi akademik atau hukum:</strong> sanksi bergantung pada aturan institusi, jenis pelanggaran, serta ketentuan perundang-undangan yang relevan.</li>
+              </ul>
+              <p>Setiap lembaga pendidikan atau penerbit dapat memiliki prosedur pemeriksaan dan jenis sanksi yang berbeda. Karena itu, pembaca perlu memeriksa peraturan yang berlaku, tidak hanya mengandalkan angka persentase kemiripan dari suatu aplikasi. Kemiripan teks merupakan petunjuk untuk ditelaah, bukan bukti otomatis bahwa plagiarisme telah terjadi.</p>
+            </div><div class="page-number">04</div>
+          </div>
+
+          <!-- Halaman 5 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">04 • Keterampilan Menulis</div>
+              <h2>Cara Mencegah Plagiarisme</h2>
+              <div class="lead">Kebiasaan sederhana sejak tahap membaca dapat melindungi keaslian karya.</div>
+              <h3>1. Catat sumber sejak awal</h3>
+              <p>Saat membaca buku, artikel, atau situs, simpan identitas sumber: nama penulis, tahun terbit, judul, penerbit atau nama jurnal, volume, nomor, halaman, dan tautan atau DOI jika tersedia. Catatan ini memudahkan penyusunan daftar pustaka.</p>
+              <h3>2. Pahami sebelum menulis</h3>
+              <p>Baca sumber secara utuh, pahami gagasan utamanya, lalu tutup sumber dan jelaskan kembali dengan struktur kalimat sendiri. Parafrasa bukan sekadar mengganti sinonim. Makna sumber harus tetap akurat dan rujukan tetap dicantumkan.</p>
+              <h3>3. Gunakan kutipan langsung secara tepat</h3>
+              <p>Jika kata-kata asli memang penting, salin secara akurat, gunakan tanda kutip atau format kutipan blok sesuai pedoman, dan sertakan sitasi serta nomor halaman jika diwajibkan. Jangan mengubah kutipan tanpa penanda yang sesuai.</p>
+              <h3>4. Cantumkan sitasi dan daftar pustaka</h3>
+              <p>Setiap sumber yang dikutip atau diparafrasakan harus dicantumkan dalam teks dan daftar pustaka sesuai gaya yang diminta, misalnya APA, MLA, atau Chicago. Pastikan setiap sitasi dalam teks memiliki pasangan pada daftar pustaka.</p>
+              <h3>5. Periksa kembali naskah</h3>
+              <p>Gunakan perangkat pemeriksa kemiripan sebagai alat bantu untuk menemukan bagian yang perlu diperiksa. Tinjau kecocokan satu per satu, pastikan kutipan diberi penanda, dan periksa apakah sumber sudah dicantumkan. Jangan sekadar menurunkan angka kemiripan dengan mengubah kata tanpa memperbaiki atribusi.</p>
+            </div><div class="page-number">05</div>
+          </div>
+
+          <!-- Halaman 6 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">05 • Tantangan Masa Kini</div>
+              <h2>Plagiarisme di Era Digital dan Kesimpulan</h2>
+              <div class="lead">Teknologi memudahkan akses pengetahuan, tetapi tanggung jawab penulis tetap tidak berubah.</div>
+              <p>Internet membuat jutaan artikel, gambar, video, dan dokumen dapat diakses dengan cepat. Kemudahan ini membantu proses belajar, tetapi juga meningkatkan risiko menyalin materi tanpa memeriksa izin, kepemilikan, atau sumbernya. Konten digital tetap memiliki pencipta dan ketentuan penggunaan. Mencantumkan tautan saja belum tentu cukup apabila karya digunakan dengan cara yang melanggar lisensi atau hak cipta.</p>
+              <p>Kecerdasan buatan (AI) menghadirkan tantangan tambahan. AI dapat membantu mencari ide, menyusun kerangka, atau memperbaiki bahasa, tetapi hasilnya perlu diperiksa secara kritis. Pengguna harus mengikuti kebijakan sekolah, kampus, atau penerbit mengenai pengungkapan penggunaan AI. Jangan menyajikan keluaran AI sebagai hasil verifikasi ilmiah tanpa memeriksa fakta, sumber, dan keakuratannya. Referensi yang dihasilkan AI juga harus diverifikasi langsung.</p>
+              <h3>Kesimpulan</h3>
+              <p>Plagiarisme merupakan pelanggaran etika yang mengabaikan pengakuan terhadap pemilik gagasan atau karya. Pencegahannya membutuhkan pemahaman tentang sitasi, kemampuan parafrasa, pencatatan sumber, dan komitmen untuk menulis secara jujur. Teknologi dapat membantu proses penulisan dan pemeriksaan, tetapi tidak dapat menggantikan tanggung jawab moral penulis.</p>
+              <p>Pada akhirnya, kualitas karya tidak hanya ditentukan oleh banyaknya informasi atau bagusnya bahasa, tetapi juga oleh kejujuran proses pembuatannya. Menghargai sumber berarti menghargai ilmu pengetahuan dan orang-orang yang telah berkontribusi di dalamnya.</p>
+              <div class="quote-box"><p>“Kejujuran adalah dasar dari setiap karya yang bermakna.”</p></div>
+            </div><div class="page-number">06</div>
+          </div>
+
+          <!-- Halaman 7 -->
+          <div class="page">
+            <div class="page-inner">
+              <div class="eyebrow">06 • Referensi</div>
+              <h2>Daftar Pustaka</h2>
+              <div class="lead">Sumber rujukan untuk memperdalam pemahaman tentang integritas akademik.</div>
+              <div class="ref-list">
+                <p>1. American Psychological Association. (2020). <em>Publication manual of the American Psychological Association</em> (7th ed.). American Psychological Association.</p>
+                <p>2. Committee on Publication Ethics. (n.d.). <em>Core practices</em>. publicationethics.org/core-practices</p>
+                <p>3. International Center for Academic Integrity. (2021). <em>The fundamental values of academic integrity</em> (3rd ed.). academicintegrity.org</p>
+                <p>4. Roig, M. (2015). <em>Avoiding plagiarism, self-plagiarism, and other questionable writing practices: A guide to ethical writing.</em> Office of Research Integrity. ori.hhs.gov</p>
+                <p>5. UNESCO. (2021). <em>Recommendation on the ethics of artificial intelligence.</em> UNESCO. unesdoc.unesco.org</p>
+                <p>6. Peraturan Menteri Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia Nomor 39 Tahun 2021 tentang Integritas Akademik dalam Menghasilkan Karya Ilmiah.</p>
+              </div>
+              <h3>Catatan penggunaan</h3>
+              <p>Daftar pustaka ini merupakan titik awal untuk pembelajaran. Sebelum digunakan dalam tugas atau publikasi resmi, periksa kembali edisi, metadata, tautan, dan format sitasi sesuai pedoman yang ditetapkan oleh institusi. Untuk ketentuan hukum, gunakan naskah peraturan resmi yang berlaku.</p>
+              <div class="end-mark">— SELESAI —</div>
+            </div><div class="page-number">07</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reader-toolbar p-3 mt-2">
+        <div class="d-flex align-items-center justify-content-between small text-secondary mb-2">
+          <span>Progres membaca</span><span id="progress-label">1 dari 7</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Progres membaca" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+          <div class="progress-bar" id="progress-bar" style="width:14.28%"></div>
+        </div>
+        <div class="reader-note text-center mt-3">Gunakan tombol navigasi, tombol panah keyboard, atau geser halaman untuk membalik buku.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center small text-secondary">
+    <div class="container">© 2026 • E-Book Plagiarisme • Literasi dan Integritas Akademik</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script>
+    (function () {
+      const bookEl = document.getElementById('flipbook');
+      const pages = Array.from(bookEl.querySelectorAll('.page'));
+      const status = document.getElementById('page-status');
+      const progress = document.getElementById('progress-bar');
+      const progressLabel = document.getElementById('progress-label');
+      const progressTrack = document.querySelector('.progress');
+      const prev = document.getElementById('prevBtn');
+      const next = document.getElementById('nextBtn');
+      const labels = ['Sampul','Kata Pengantar','Mengenal Plagiarisme','Penyebab dan Dampak','Cara Mencegah','Era Digital & Kesimpulan','Daftar Pustaka'];
+      let flip = null;
+      let current = 0;
+
+      function update(index) {
+        current = Math.max(0, Math.min(pages.length - 1, index));
+        status.textContent = labels[current] || ('Halaman ' + (current + 1));
+        progress.style.width = (((current + 1) / pages.length) * 100) + '%';
+        progressLabel.textContent = (current + 1) + ' dari ' + pages.length;
+        progressTrack.setAttribute('aria-valuenow', current + 1);
+        prev.disabled = current === 0;
+        next.disabled = current === pages.length - 1;
+        prev.classList.toggle('opacity-50', prev.disabled);
+        next.classList.toggle('opacity-50', next.disabled);
+      }
+
+      function fallbackNavigation() {
+        pages.forEach((p, i) => p.style.display = i === current ? 'block' : 'none');
+        bookEl.style.width = 'min(100%, 420px)';
+        bookEl.style.height = 'auto';
+        bookEl.style.minHeight = '560px';
+      }
+
+      if (window.St && window.St.PageFlip) {
+        try {
+          flip = new St.PageFlip(bookEl, {
+            width: 420, height: 560, size: 'stretch',
+            minWidth: 280, maxWidth: 420, minHeight: 390, maxHeight: 560,
+            showCover: true, usePortrait: true, mobileScrollSupport: true,
+            maxShadowOpacity: 0.22, flippingTime: 850, drawShadow: true,
+            autoSize: true, startPage: 0
+          });
+          flip.loadFromHTML(pages);
+          flip.on('flip', (e) => update(e.data));
+        } catch (e) {
+          console.warn('Flipbook tidak dapat dimuat, memakai tampilan halaman biasa.', e);
+          fallbackNavigation();
+        }
+      } else {
+        fallbackNavigation();
+      }
+
+      prev.addEventListener('click', () => {
+        if (flip) flip.flipPrev();
+        else { update(current - 1); fallbackNavigation(); }
+      });
+      next.addEventListener('click', () => {
+        if (flip) flip.flipNext();
+        else { update(current + 1); fallbackNavigation(); }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') prev.click();
+        if (e.key === 'ArrowRight') next.click();
+      });
+      update(0);
+      if (!flip) fallbackNavigation();
+    })();
+  </script>
+</body>
+</html>
