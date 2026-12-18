@@ -1,0 +1,2 @@
+# buku1
+plagiarisme
